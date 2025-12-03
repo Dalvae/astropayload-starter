@@ -1,0 +1,13 @@
+---
+import type { Footer } from '@repo/cms'
+
+interface Props {
+  footer: Footer
+}
+
+const { footer } = Astro.props
+---
+
+<footer>
+  <p>{footer?.copyright}</p>
+</footer>

@@ -1,0 +1,12 @@
+---
+import type { TextBlock } from '@repo/cms'
+
+interface Props extends TextBlock {}
+
+const { textFields } = Astro.props
+const { text_html } = textFields ?? {}
+---
+
+<div class="prose max-w-none">
+  {text_html && <Fragment set:html={text_html} />}
+</div>

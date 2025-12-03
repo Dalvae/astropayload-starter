@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageBlocks from '@/components/PageBlocks.astro'
+import { getPages, getPageBySlug, getHeader, getFooter } from '@/lib/payload'
+
+// SSG en producción
+export const prerender = true
+
+export async function getStaticPaths() {
+  const { docs: pages } = await getPages()
+
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+  }))
+}
+
+const { slug } = Astro.params
+const page = await getPageBySlug(slug as string)
+const header = await getHeader()
+const footer = await getFooter()
+
+if (!page) {
+  return Astro.redirect('/404')
+}
+---
+
+<Layout title={page.title} header={header} footer={footer}>
+  <h1>{page.title}</h1>
+  <PageBlocks blocks={page.layout ?? []} />
+  {header && <p>✅ Header loaded from CMS</p>}
+  {footer && <p>✅ Footer loaded from CMS</p>}
+</Layout>

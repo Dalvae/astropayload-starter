@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: starter_postgres_prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-<password>}
+      POSTGRES_DB: ${POSTGRES_DB:-payload}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - app_network
+
+  app:
+    build:
+      context: .
+      target: production
+    container_name: starter_app_prod
+    restart: unless-stopped
+    ports:
+      - "3000:3000"  # Payload admin
+      - "4321:4321"  # Astro web
+    environment:
+      DATABASE_URI: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-<password>}@postgres:5432/${POSTGRES_DB:-payload}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-e4da3914c810d50c649e2fcd}
+      NODE_ENV: production
+      ASTRO_REBUILD_URL: http://localhost:4321/api/rebuild
+      ASTRO_REBUILD_SECRET: ${ASTRO_REBUILD_SECRET}
+    volumes:
+      - cms_uploads:/app/apps/cms/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network

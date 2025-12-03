@@ -1,0 +1,34 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageBlocks from '@/components/PageBlocks.astro'
+import { getPagePreview, validatePreviewSecret, getHeader, getFooter } from '@/lib/payload'
+
+// SSR para preview (no prerender)
+export const prerender = false
+
+const { slug } = Astro.params
+const secret = Astro.url.searchParams.get('secret')
+
+// Validar secret
+if (!validatePreviewSecret(secret)) {
+  return new Response('Unauthorized', { status: 401 })
+}
+
+const page = await getPagePreview(slug as string)
+const header = await getHeader()
+const footer = await getFooter()
+
+if (!page) {
+  return new Response('Page not found', { status: 404 })
+}
+---
+
+<Layout title={`[Preview] ${page.title}`} header={header} footer={footer}>
+  <div class="bg-amber-100 border-l-4 border-amber-500 text-amber-700 p-4 mb-6">
+    <p class="font-bold">Preview Mode</p>
+    <p class="text-sm">You are viewing a draft. This page is not published.</p>
+  </div>
+  
+  <h1>{page.title}</h1>
+  <PageBlocks blocks={page.layout ?? []} />
+</Layout>

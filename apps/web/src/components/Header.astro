@@ -1,0 +1,23 @@
+---
+import type { Header } from '@repo/cms'
+
+interface Props {
+  header: Header
+}
+
+const { header } = Astro.props
+---
+
+<header>
+  <nav>
+    <ul>
+      {header?.nav?.map((item, index) => (
+        <li key={index}>
+          <a href={item.type === 'internal' ? `/${item.reference?.slug}` : item.url}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

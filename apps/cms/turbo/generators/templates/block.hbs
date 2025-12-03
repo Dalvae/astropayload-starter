@@ -1,0 +1,18 @@
+import type { Block } from 'payload'
+import { blockFields } from '../fields/blockFields'
+
+export const {{pascalCase name}}: Block = {
+  slug: '{{camelCase name}}',
+  interfaceName: '{{pascalCase name}}Block',
+  fields: [
+    blockFields({
+      name: '{{camelCase name}}Fields',
+      fields: [
+        {
+          name: 'content',
+          type: 'text',
+        },
+      ],
+    }),
+  ],
+}

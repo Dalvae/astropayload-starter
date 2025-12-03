@@ -1,0 +1,21 @@
+---
+import type { ImageBlock, Media } from '@repo/cms'
+
+interface Props extends ImageBlock {}
+
+const { imageFields } = Astro.props
+const image = imageFields?.image as Media | undefined
+const caption = imageFields?.caption
+---
+
+{image && (
+  <figure>
+    <img
+      src={`${import.meta.env.CMS_URL}${image.url}`}
+      alt={image.alt || ''}
+      width={image.width ?? undefined}
+      height={image.height ?? undefined}
+    />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}

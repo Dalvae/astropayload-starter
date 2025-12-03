@@ -1,0 +1,21 @@
+{
+  "name": "astro-payload-starter",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "generate:types": "turbo generate:types",
+    "docker:db": "docker compose up -d",
+    "docker:prod": "docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d",
+    "cms:dev": "turbo dev --filter=@repo/cms",
+    "web:dev": "turbo dev --filter=@repo/web"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

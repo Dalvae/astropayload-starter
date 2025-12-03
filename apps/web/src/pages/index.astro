@@ -1,0 +1,16 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { getHeader, getFooter } from '@/lib/payload'
+
+const header = await getHeader()
+const footer = await getFooter()
+---
+
+<Layout title="Home" header={header} footer={footer}>
+  <h1>Welcome to Astro + Payload CMS</h1>
+  <p>This is the homepage.</p>
+  {header && <p>✅ Header loaded from CMS</p>}
+  {footer && <p>✅ Footer loaded from CMS</p>}
+  {!header && <p>⚠️ Header not found - create it in Payload admin</p>}
+  {!footer && <p>⚠️ Footer not found - create it in Payload admin</p>}
+</Layout>

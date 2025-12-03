@@ -1,0 +1,24 @@
+{
+  "name": "@repo/web",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev --port 4321 --host",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.0.0",
+    "@payloadcms/db-postgres": "3.65.0",
+    "@repo/cms": "workspace:*",
+    "@tailwindcss/vite": "^4.1.17",
+    "astro": "^5.16.3",
+    "payload": "3.65.0",
+    "sharp": "0.34.2",
+    "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "typescript": "5.7.3"
+  }
+}
