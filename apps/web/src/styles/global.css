@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Brand Colors - Primary Accent */
+  --color-primary-400: #9ffbc4;
+  --color-primary-500: #7ff9b0;
+  --color-primary-600: #5ff79c;
+  --color-primary-700: #3ff588;
+  --color-brand-primary: #7ff9b0;
+  --color-brand-primary-dark: #5ff79c;
+
+  /* Background Colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-900: #0a0a0a;
+  --color-gray-800: #1a1a1a;
+  --color-gray-700: #2a2a2a;
+  --color-gray-600: #3a3a3a;
+  --color-gray-500: #525252;
+  --color-gray-400: #6a6a6a;
+  --color-gray-300: #8a8a8a;
+  --color-gray-200: #a8a8a8;
+  --color-gray-100: #d4d4d4;
+  --color-gray-50: #f5f5f5;
+
+  /* Semantic Colors - Light Theme (Default) */
+  --color-surface-primary: var(--color-white);
+  --color-surface-secondary: var(--color-gray-50);
+  --color-surface-muted: var(--color-gray-100);
+  --color-surface-card: var(--color-white);
+  --color-content-primary: #111827;
+  --color-content-secondary: #4B5563;
+  --color-content-tertiary: #6B7280;
+  --color-content-muted: #9CA3AF;
+  --color-interactive-primary: #059669;
+  --color-interactive-primary-hover: #047857;
+  --color-border-primary: #E5E7EB;
+  --color-border-muted: #F3F4F6;
+
+  /* Semantic Colors - Dark Theme (for specific dark sections) */
+  --color-surface-dark: var(--color-black);
+  --color-surface-dark-secondary: var(--color-gray-900);
+  --color-content-dark-primary: #FFFFFF;
+  --color-content-dark-secondary: var(--color-gray-200);
+  --color-content-dark-tertiary: var(--color-gray-400);
+  --color-interactive-dark-primary: var(--color-brand-primary);
+  --color-interactive-dark-primary-hover: var(--color-primary-400);
+
+  /* Layout */
+  --sidebar-width: 340px;
+  --header-height: 64px;
+  --container-max: 1280px;
+
+  /* Shadows - Light Theme (Default) */
+  --shadow-card: 0 1px 3px #00000014, 0 4px 12px #0000000d;
+  --shadow-card-hover: 0 4px 12px #0000001a, 0 8px 24px #00000014;
+  --shadow-soft: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-glow: 0 0 30px rgba(5, 150, 105, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(5, 150, 105, 0.25);
+
+  /* Shadows - Dark Theme (for specific dark sections) */
+  --shadow-card-dark: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card-dark-hover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-soft-dark: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow-dark: 0 0 30px rgba(127, 249, 176, 0.2);
+  --shadow-glow-strong-dark: 0 0 40px rgba(127, 249, 176, 0.3);
+
+  /* Typography */
+  --font-family-body: "Inter", system-ui, sans-serif;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* =============================================
+   Prose Styles - Rich text content styling
+   ============================================= */
+
+/* Text colors optimized for light background */
+.prose {
+  --tw-prose-body: #374151;         /* dark gray - body text */
+  --tw-prose-headings: #111827;     /* near black - headings */
+  --tw-prose-lead: #4B5563;         /* medium gray - lead text */
+  --tw-prose-bold: #111827;         /* near black - bold */
+  --tw-prose-counters: #6B7280;     /* gray - counters */
+  --tw-prose-bullets: #6B7280;      /* gray - bullets */
+  --tw-prose-links: #059669;        /* green accent - links */
+  --tw-prose-code: #059669;         /* green accent - code */
+}
+
+/* More spacing between text blocks (paragraphs, headings, lists) */
+.prose p {
+  margin-top: 1.5em;    /* Increased from default ~1.25em */
+  margin-bottom: 1.5em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: 2em;      /* More space above headings */
+  margin-bottom: 1em;   /* Space below headings */
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.prose li {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.prose blockquote {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
