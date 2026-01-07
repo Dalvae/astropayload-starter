@@ -11,6 +11,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Categories } from './collections/Categories'
 import { Header, Footer } from './globals'
 
 const filename = fileURLToPath(import.meta.url)
@@ -24,7 +25,7 @@ export default buildConfig({
     },
   },
 
-  collections: [Users, Media, Pages, Posts],
+  collections: [Users, Media, Pages, Posts, Categories],
   globals: [Header, Footer],
 
   editor: lexicalEditor({
