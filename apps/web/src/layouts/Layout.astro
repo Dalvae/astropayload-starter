@@ -3,6 +3,7 @@ import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
 import '@/styles/global.css'
 import type { Header, Footer, Media } from '@repo/cms'
+import { getPayloadUrl, getRobotsPolicy, getSiteUrl } from '@/lib/seo'
 
 interface Props {
   title: string
@@ -25,8 +26,9 @@ const {
 } = Astro.props
 
 // Construir URL de imagen
-const siteUrl = (Astro.site?.toString() || 'https://your-domain.com').replace(/\/+$/, '')
-const payloadUrl = 'https://your-cms.vercel.app' // Update with your CMS URL
+// Prefer Astro config `site` when available, fallback to env, then default.
+const siteUrl = (Astro.site?.toString() || getSiteUrl()).replace(/\/+$/, '')
+const payloadUrl = getPayloadUrl()
 let imageUrl = ''
 if (image) {
   if (typeof image === 'string') {
@@ -88,7 +90,7 @@ const articleJsonLd =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={getRobotsPolicy(siteUrl)} />
     <!-- Preconnect to font origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
