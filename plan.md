@@ -1228,3 +1228,33 @@ getPageBySlug(slug)  // Solo _status=published
 getPagePreview(slug) // Incluye drafts (draft=true)
 getPostPreview(slug) // Incluye drafts (draft=true)
 ```
+
+---
+
+## Vercel Deployment
+
+### Setup
+- Web app uses `@astrojs/vercel` adapter with `output: 'static'` for SSG.
+- CMS runs separately on Vercel with auto-migration on build (`payload migrate --force`).
+- Use separate Vercel projects: one for CMS (`your-cms.vercel.app`), one for web (`your-web.vercel.app`).
+
+### DNS & Domains
+- Register domain with provider (e.g., WPX).
+- Set DNS in Cloudflare: CNAME/A records pointing to Vercel.
+- Add custom domains in Vercel projects.
+- Redirect www to non-www: in Vercel, add www domain and set as redirect (301).
+
+### Environment Variables
+- CMS: `DATABASE_URI`, `PAYLOAD_SECRET`, `S3_*` for media.
+- Web: `PAYLOAD_URL` (CMS API URL), `SITE` (canonical URL).
+
+### Migration Workflow
+- Develop locally with Docker DB.
+- Create migrations: `cd apps/cms && pnpm payload migrate:create`.
+- Commit migrations to repo.
+- On deploy, `vercel.json` runs migrations before build.
+
+### Build & Deploy
+- CMS: Deploys with migrations.
+- Web: Static build, no serverless functions unless API routes.
+- Use Turborepo for monorepo deploys in Vercel.

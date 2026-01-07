@@ -8,11 +8,13 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
+    "@astrojs/vercel": "^8.0.0",
     "@payloadcms/db-postgres": "3.65.0",
     "@repo/cms": "workspace:*",
+    "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.16.3",
+    "lucide-astro": "^0.556.0",
     "payload": "3.65.0",
     "sharp": "0.34.2",
     "tailwindcss": "^4.1.17"

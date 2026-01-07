@@ -1,0 +1,3 @@
+{
+  "buildCommand": "payload migrate --force && astro build"
+}

@@ -1,17 +1,17 @@
 # AGENTS.md
 
-## Project: Astro + Payload CMS Monorepo (Turborepo + Docker + PostgreSQL)
+## Project: Astro + Payload CMS Monorepo (Turborepo + PostgreSQL)
 
 ## Commands
-- **Dev (Docker):** `pnpm docker:dev` or `docker compose up --build`
-- **Prod (Docker):** `pnpm docker:prod` or `docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build`
-- **Dev (local):** `pnpm db` (PostgreSQL) + `pnpm dev` (Turborepo runs cms + web)
+- **Dev:** `pnpm db` (PostgreSQL via Docker) + `pnpm dev` (Turborepo runs cms + web)
 - **Build:** `pnpm build`
 - **Lint:** `pnpm lint` | Single app: `pnpm --filter @repo/cms lint`
-- **Test (Payload):** `cd payload && pnpm test` | Single: `pnpm test:int` or `pnpm test:e2e`
+- **Test (Payload):** `cd apps/cms && pnpm test` | Single: `pnpm test:int` or `pnpm test:e2e`
 - **Generate types:** `pnpm generate:types`
 - **Create block:** `cd apps/cms && pnpm turbo gen block`
 - **Create collection:** `cd apps/cms && pnpm turbo gen collection`
+
+> **Nota:** Docker para las apps está deshabilitado/inestable. Usar Turborepo directamente.
 
 ## Code Style
 - **Package manager:** pnpm (v9+), workspaces in `apps/*` and `packages/*`
