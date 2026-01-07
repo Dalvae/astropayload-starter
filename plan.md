@@ -1208,7 +1208,8 @@ El proyecto soporta preview de contenido no publicado (drafts).
 ```
 apps/cms/src/collections/
 ├── Pages.ts          # preview() function + versions.drafts
-└── Posts.ts          # preview() function + versions.drafts
+├── Posts.ts          # preview() function + categories, publishedAt
+└── Categories.ts     # taxonomy for posts
 
 apps/web/src/
 ├── lib/payload.ts    # getPagePreview(), getPostPreview()
