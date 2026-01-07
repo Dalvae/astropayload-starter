@@ -1245,7 +1245,7 @@ getPostPreview(slug) // Incluye drafts (draft=true)
 - Redirect www to non-www: in Vercel, add www domain and set as redirect (301).
 
 ### Environment Variables
-- CMS: `DATABASE_URI`, `PAYLOAD_SECRET`, `S3_*` for media.
+- CMS: `DATABASE_URI`, `PAYLOAD_SECRET`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_REGION` (for media storage on S3).
 - Web: `PAYLOAD_URL` (CMS API URL), `SITE` (canonical URL).
 
 ### Migration Workflow
@@ -1253,6 +1253,11 @@ getPostPreview(slug) // Incluye drafts (draft=true)
 - Create migrations: `cd apps/cms && pnpm payload migrate:create`.
 - Commit migrations to repo.
 - On deploy, `vercel.json` runs migrations before build.
+
+### Media Storage
+- Uses S3 for production media uploads (configured in payload.config.ts).
+- Set up S3 bucket and IAM user with access keys.
+- Local dev uses local storage.
 
 ### Build & Deploy
 - CMS: Deploys with migrations.
