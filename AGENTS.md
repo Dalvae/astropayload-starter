@@ -22,3 +22,4 @@
 - **Data fetching:** Use Local API (`getPayload()`) in `apps/web/src/lib/payload.ts`, never HTTP fetch
 - **Errors:** Use try/catch, log with context: `console.error('[Module] Message:', err)`
 - **Env vars:** Astro uses `import.meta.env.VAR`, Payload uses `process.env.VAR`
+- **Fonts & Performance:** NEVER use Google Fonts URLs (LCP impact). For custom fonts, install via pnpm/npm (e.g. `@fontsource/*`) or download to `apps/web/src/assets/fonts/` to ensure they are bundled and served locally for maximum speed.
