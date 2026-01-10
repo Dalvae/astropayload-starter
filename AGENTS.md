@@ -23,3 +23,9 @@
 - **Errors:** Use try/catch, log with context: `console.error('[Module] Message:', err)`
 - **Env vars:** Astro uses `import.meta.env.VAR`, Payload uses `process.env.VAR`
 - **Fonts & Performance:** NEVER use Google Fonts URLs (LCP impact). For custom fonts, install via pnpm/npm (e.g. `@fontsource/*`) or download to `apps/web/src/assets/fonts/` to ensure they are bundled and served locally for maximum speed.
+- **API Authentication:** Use the **API Key Strategy** for agents or third-party integrations. 
+  1. Enable `useAPIKey: true` in the `Users` collection (already enabled).
+  2. Create a specific user (e.g., `agent@internal.com`) with the `integration` role.
+  3. Generate an API Key in the Payload Admin Panel for that user.
+  4. Authenticate requests using the header: `Authorization: users API-Key <YOUR_API_KEY>`.
+  5. This allows agents to perform protected CRUD operations (create posts, update config) securely without expiring tokens.
