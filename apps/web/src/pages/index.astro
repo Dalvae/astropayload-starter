@@ -4,13 +4,18 @@ import { getHeader, getFooter } from '@/lib/payload'
 
 const header = await getHeader()
 const footer = await getFooter()
+const siteConfig = await getSiteConfig()
 ---
 
-<Layout title="Home" header={header} footer={footer}>
-  <h1>Welcome to Astro + Payload CMS</h1>
-  <p>This is the homepage.</p>
-  {header && <p>✅ Header loaded from CMS</p>}
-  {footer && <p>✅ Footer loaded from CMS</p>}
-  {!header && <p>⚠️ Header not found - create it in Payload admin</p>}
-  {!footer && <p>⚠️ Footer not found - create it in Payload admin</p>}
+<Layout 
+  title={siteConfig?.siteName || "Home"} 
+  description={siteConfig?.defaultDescription}
+  image={siteConfig?.defaultOgImage}
+  header={header} 
+  footer={footer}
+>
+  <div class="py-20 text-center">
+    <h1 class="text-5xl font-bold mb-4">{siteConfig?.siteName || "Welcome"}</h1>
+    <p class="text-xl text-gray-600">{siteConfig?.defaultDescription}</p>
+  </div>
 </Layout>
