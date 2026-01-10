@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-import { getHeader, getFooter } from '@/lib/payload'
+import { getHeader, getFooter, getSiteConfig } from '@/lib/payload'
 
 const header = await getHeader()
 const footer = await getFooter()
@@ -16,6 +16,7 @@ const siteConfig = await getSiteConfig()
 >
   <div class="py-20 text-center">
     <h1 class="text-5xl font-bold mb-4">{siteConfig?.siteName || "Welcome"}</h1>
-    <p class="text-xl text-gray-600">{siteConfig?.defaultDescription}</p>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto">{siteConfig?.defaultDescription}</p>
   </div>
 </Layout>
+
