@@ -8,17 +8,5 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
   },
-  fields: [
-    {
-      name: 'roles',
-      type: 'select',
-      hasMany: true,
-      defaultValue: ['user'],
-      options: [
-        { label: 'Admin', value: 'admin' },
-        { label: 'User', value: 'user' },
-        { label: 'Integration', value: 'integration' },
-      ],
-    },
-  ],
+  fields: [],
 }
