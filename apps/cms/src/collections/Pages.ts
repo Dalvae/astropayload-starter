@@ -35,6 +35,23 @@ export const Pages: CollectionConfig = {
       required: true,
     },
     {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        position: 'sidebar',
+        description: 'Main featured image for the page (SEO)',
+      },
+    },
+    {
+      name: 'excerpt',
+      type: 'textarea',
+      admin: {
+        position: 'sidebar',
+        description: 'Page summary used for SEO description',
+      },
+    },
+    {
       name: 'layout',
       type: 'blocks',
       blocks: [Text, Image],

@@ -24,9 +24,13 @@ if (!page) {
 }
 ---
 
-<Layout title={page.title} header={header} footer={footer}>
-  <h1>{page.title}</h1>
+<Layout 
+  title={page.title} 
+  description={page.excerpt} 
+  image={page.featuredImage}
+  header={header} 
+  footer={footer}
+>
+  <h1 class="text-4xl font-bold mb-8">{page.title}</h1>
   <PageBlocks blocks={page.layout ?? []} />
-  {header && <p>✅ Header loaded from CMS</p>}
-  {footer && <p>✅ Footer loaded from CMS</p>}
 </Layout>
