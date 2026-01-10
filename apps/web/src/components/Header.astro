@@ -1,6 +1,7 @@
 ---
 import type { Header, SiteConfig } from '@repo/cms'
 import { getPayloadUrl } from '@/lib/seo'
+import { Image } from 'astro:assets'
 
 interface Props {
   header: Header
@@ -20,7 +21,14 @@ const logoUrl = logo && typeof logo !== 'string'
   <div class="container mx-auto px-4 h-16 flex items-center justify-between">
     <a href="/" class="flex items-center gap-2">
       {logoUrl ? (
-        <img src={logoUrl} alt={siteConfig?.siteName || 'Logo'} class="h-8 w-auto object-contain" />
+        <Image 
+          src={logoUrl} 
+          alt={siteConfig?.siteName || 'Logo'} 
+          width={150} 
+          height={32} 
+          class="h-8 w-auto object-contain"
+          loading="eager"
+        />
       ) : (
         <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
           {siteConfig?.siteName || 'AstroPayload'}

@@ -65,9 +65,9 @@
   --shadow-glow-strong-dark: 0 0 40px rgba(127, 249, 176, 0.3);
 
   /* Typography */
-  --font-family-body: "Inter", system-ui, sans-serif;
-  --font-display: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-family-body: system-ui, -apple-system, sans-serif;
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
 
   /* Animations */
   --animate-float: float 6s ease-in-out infinite;
