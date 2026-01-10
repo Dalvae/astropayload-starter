@@ -1,23 +1,55 @@
 ---
-import type { Header } from '@repo/cms'
+import type { Header, SiteConfig } from '@repo/cms'
+import { getPayloadUrl } from '@/lib/seo'
 
 interface Props {
   header: Header
+  siteConfig?: SiteConfig | null
 }
 
-const { header } = Astro.props
+const { header, siteConfig } = Astro.props
+const payloadUrl = getPayloadUrl()
+
+const logo = header.logoOverride || siteConfig?.logo
+const logoUrl = logo && typeof logo !== 'string' 
+  ? (logo.url?.startsWith('http') ? logo.url : `${payloadUrl}${logo.url}`)
+  : null
 ---
 
-<header>
-  <nav>
-    <ul>
-      {header?.nav?.map((item, index) => (
-        <li key={index}>
-          <a href={item.type === 'internal' ? `/${item.reference?.slug}` : item.url}>
-            {item.label}
-          </a>
-        </li>
+<header class:list={["w-full z-50 transition-all duration-300", header.sticky ? "sticky top-0 bg-white/80 backdrop-blur-md border-b border-gray-100" : "relative"]}>
+  <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      {logoUrl ? (
+        <img src={logoUrl} alt={siteConfig?.siteName || 'Logo'} class="h-8 w-auto object-contain" />
+      ) : (
+        <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
+          {siteConfig?.siteName || 'AstroPayload'}
+        </span>
+      )}
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      {header.nav?.map((item) => (
+        <a 
+          href={item.link.type === 'reference' ? `/${item.link.reference?.value?.slug}` : item.link.url}
+          class="text-sm font-medium text-gray-600 hover:text-primary-600 transition-colors"
+        >
+          {item.link.label}
+        </a>
       ))}
-    </ul>
-  </nav>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      {header.cta?.showCta && header.cta.link && (
+        <a 
+          href={header.cta.link.type === 'reference' ? `/${header.cta.link.reference?.value?.slug}` : header.cta.link.url}
+          class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+        >
+          {header.cta.link.label}
+        </a>
+      )}
+      
+      {/* Mobile Menu Toggle could go here */}
+    </div>
+  </div>
 </header>

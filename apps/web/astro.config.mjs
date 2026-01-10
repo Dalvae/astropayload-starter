@@ -1,13 +1,15 @@
 import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
 import vercel from '@astrojs/vercel'
+import critters from 'astro-critters'
+import sitemap from '@astrojs/sitemap'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   output: 'static',
   adapter: vercel(),  // Required for API routes with prerender = false
+  integrations: [critters(), sitemap()],
   // Used by Astro as the canonical site for URLs (e.g. `Astro.site`).
-  // Keep this set in staging/prod via the `SITE` env var.
   site: process.env.SITE || 'https://your-domain.com',
 
   image: {

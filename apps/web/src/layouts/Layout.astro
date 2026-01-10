@@ -2,11 +2,12 @@
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
 import '@/styles/global.css'
-import type { Header, Footer, Media } from '@repo/cms'
+import type { Header, Footer, Media, SiteConfig } from '@repo/cms'
 import { getPayloadUrl, getRobotsPolicy, getSiteUrl } from '@/lib/seo'
+import { getSiteConfig } from '@/lib/payload'
 
 interface Props {
-  title: string
+  title?: string
   description?: string
   image?: string | Media | null
   type?: 'website' | 'article'
@@ -15,77 +16,30 @@ interface Props {
   footer?: Footer | null
 }
 
+const siteConfig = await getSiteConfig()
+
 const {
-  title,
-  description = 'Your Site Description',
-  image,
+  title = siteConfig?.siteName || 'Your Site Title',
+  description = siteConfig?.defaultDescription || 'Your Site Description',
+  image = siteConfig?.defaultOgImage,
   type = 'website',
   publishedAt,
   header,
   footer
 } = Astro.props
 
-// Construir URL de imagen
-// Prefer Astro config `site` when available, fallback to env, then default.
-const siteUrl = (Astro.site?.toString() || getSiteUrl()).replace(/\/+$/, '')
-const payloadUrl = getPayloadUrl()
-let imageUrl = ''
-if (image) {
-  if (typeof image === 'string') {
-    imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`
-  } else if (image.url) {
-    if (image.url.startsWith('/api/media')) {
-      imageUrl = `${payloadUrl}${image.url}`
-    } else if (image.url.startsWith('http')) {
-      imageUrl = image.url
-    } else {
-      imageUrl = `${siteUrl}${image.url}`
-    }
-  }
-}
-
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
-
-// ─── Structured Data (JSON-LD) ───
-const logoUrl = new URL('/icon.svg', siteUrl).toString()
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Your Site Name',
-  url: siteUrl,
-  logo: logoUrl,
-}
-
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Your Site Name',
-  url: siteUrl,
-}
-
-const articleJsonLd =
-  type === 'article'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: title,
-        description,
-        image: imageUrl || undefined,
-        datePublished: publishedAt || undefined,
-        dateModified: publishedAt || undefined,
-        mainEntityOfPage: canonicalUrl,
-        author: {
-          '@type': 'Person',
-          name: 'Author Name',
-        },
-        publisher: organizationJsonLd,
-      }
-    : null
+// ─── Theme Injection ───
+const primaryColor = siteConfig?.primaryColor || '#7ff9b0'
+const secondaryColor = siteConfig?.secondaryColor || '#1e293b'
+const accentColor = siteConfig?.accentColor || '#f59e0b'
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <style is:global define:vars={{ 'brand-primary': primaryColor, 'brand-secondary': secondaryColor, 'brand-accent': accentColor }}>
+      /* Colors injected from CMS */
+    </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -132,10 +86,10 @@ const articleJsonLd =
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
   </head>
   <body class="bg-white text-black">
-    {header && <Header header={header} />}
+    {header && <Header header={header} siteConfig={siteConfig} />}
     <main style="padding-top: var(--header-height);">
       <slot />
     </main>
-    {footer && <Footer footer={footer} />}
+    {footer && <Footer footer={footer} siteConfig={siteConfig} />}
   </body>
 </html>

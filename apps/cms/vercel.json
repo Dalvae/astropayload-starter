@@ -1,3 +1,6 @@
 {
-  "buildCommand": "payload migrate --force && payload build"
+  "buildCommand": "cd ../.. && pnpm turbo run migrate build --filter=@repo/cms",
+  "outputDirectory": ".next",
+  "installCommand": "cd ../.. && pnpm install",
+  "framework": "nextjs"
 }

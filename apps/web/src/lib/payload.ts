@@ -1,4 +1,4 @@
-import type { Page, Post, Header, Footer } from '@repo/cms'
+import type { Page, Post, Header, Footer, SiteConfig } from '@repo/cms'
 
 /**
  * Payload API Client
@@ -80,6 +80,15 @@ export async function getFooter(): Promise<Footer | null> {
     return await api('/globals/footer?depth=2')
   } catch (error) {
     console.error('[Payload] Footer fetch failed:', error)
+    return null
+  }
+}
+
+export async function getSiteConfig(): Promise<SiteConfig | null> {
+  try {
+    return await api('/globals/site-config?depth=2')
+  } catch (error) {
+    console.error('[Payload] SiteConfig fetch failed:', error)
     return null
   }
 }

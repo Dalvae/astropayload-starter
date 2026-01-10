@@ -2,14 +2,12 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Brand Colors - Primary Accent */
-  --color-primary-400: #9ffbc4;
-  --color-primary-500: #7ff9b0;
-  --color-primary-600: #5ff79c;
-  --color-primary-700: #3ff588;
-  --color-brand-primary: #7ff9b0;
-  --color-brand-primary-dark: #5ff79c;
-
+  /* Brand Colors - Primary Accent - Mapped to CMS Variables */
+  --color-primary-500: var(--brand-primary, #7ff9b0);
+  --color-brand-primary: var(--brand-primary, #7ff9b0);
+  --color-brand-secondary: var(--brand-secondary, #1e293b);
+  --color-brand-accent: var(--brand-accent, #f59e0b);
+  
   /* Background Colors */
   --color-black: #000000;
   --color-white: #ffffff;

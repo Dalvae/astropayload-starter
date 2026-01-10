@@ -1,13 +1,77 @@
 ---
-import type { Footer } from '@repo/cms'
+import type { Footer, SiteConfig } from '@repo/cms'
+import { getPayloadUrl } from '@/lib/seo'
 
 interface Props {
   footer: Footer
+  siteConfig?: SiteConfig | null
 }
 
-const { footer } = Astro.props
+const { footer, siteConfig } = Astro.props
+const payloadUrl = getPayloadUrl()
+
+const socialLinks = footer.socialLinks?.useSiteConfig ? siteConfig?.socialLinks : []
 ---
 
-<footer>
-  <p>{footer?.copyright}</p>
+<footer class="bg-gray-900 text-white py-12">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div class="lg:col-span-1">
+        <a href="/" class="inline-block mb-4">
+          {siteConfig?.logo && typeof siteConfig.logo !== 'string' ? (
+            <img src={siteConfig.logo.url?.startsWith('http') ? siteConfig.logo.url : `${payloadUrl}${siteConfig.logo.url}`} alt={siteConfig.siteName} class="h-8 w-auto brightness-0 invert" />
+          ) : (
+            <span class="text-xl font-bold text-white">{siteConfig?.siteName || 'AstroPayload'}</span>
+          )}
+        </a>
+        <p class="text-gray-400 text-sm max-w-xs">
+          {siteConfig?.defaultDescription}
+        </p>
+      </div>
+
+      {footer.columns?.map((column) => (
+        <div>
+          <h3 class="font-semibold mb-4">{column.title}</h3>
+          <ul class="space-y-2">
+            {column.links?.map((item) => (
+              <li>
+                <a 
+                  href={item.link.type === 'reference' ? `/${item.link.reference?.value?.slug}` : item.link.url}
+                  class="text-gray-400 hover:text-white transition-colors text-sm"
+                >
+                  {item.link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      {socialLinks && socialLinks.length > 0 && (
+        <div>
+          <h3 class="font-semibold mb-4">Follow Us</h3>
+          <div class="flex gap-4">
+            {socialLinks.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors capitalize">
+                {link.platform}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-400 text-sm">
+        {footer.copyright || `© ${new Date().getFullYear()} ${siteConfig?.siteName}. All rights reserved.`}
+      </p>
+      
+      {footer.bottomText && (
+        <div class="text-gray-400 text-sm prose prose-invert prose-sm">
+          {/* Note: This assumes simple text or handled rich text */}
+          {footer.bottomText}
+        </div>
+      )}
+    </div>
+  </div>
 </footer>
